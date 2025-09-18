@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://4a825jxvt0go"]
+
+[ext_resource type="Script" path="res://enemy/monster.gd" id="1_4gwrk"]
+[ext_resource type="Texture2D" uid="uid://b0vipcy38dpct" path="res://player/FrontIdle_Poppy.png" id="2_xaqpx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x867w"]
+atlas = ExtResource("2_xaqpx")
+region = Rect2(0, 0, 35, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p02ip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x867w")
+}],
+"loop": true,
+"name": &"deafult",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i07jj"]
+radius = 3.0
+height = 8.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tv4vx"]
+radius = 8.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jw10m"]
+radius = 91.022
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w60pa"]
+radius = 15.1327
+
+[node name="Monster" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("1_4gwrk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_p02ip")
+animation = &"deafult"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 7)
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_i07jj")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape2D_tv4vx")
+debug_color = Color(0.94902, 0.0941176, 0.505882, 0.419608)
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_jw10m")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_w60pa")
+debug_color = Color(0.87754, 0.291591, 0.465445, 0.42)
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]

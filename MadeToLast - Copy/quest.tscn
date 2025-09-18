@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkvlbvq887eo6"]
+
+[ext_resource type="Theme" uid="uid://ccgvkj0df6wo0" path="res://assets/themes/default_theme.tres" id="1_dohba"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 271.0
+offset_bottom = 38.0
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 59.0
+color = Color(0.140447, 0.140447, 0.140447, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 0
+offset_right = 177.0
+offset_bottom = 59.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="quest_name" type="Label" parent="Control/MarginContainer"]
+layout_mode = 2
+theme = ExtResource("1_dohba")
+text = "Quest 1"
+
+[node name="Control2" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 676.0
+offset_top = 5.0
+offset_right = 1152.0
+offset_bottom = 637.0
+
+[node name="ColorRect2" type="ColorRect" parent="Control2"]
+offset_top = -1.0
+offset_right = 472.0
+offset_bottom = 644.0
+color = Color(0.140447, 0.140447, 0.140447, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control2"]
+layout_mode = 0
+offset_right = 472.0
+offset_bottom = 643.0
+
+[node name="Label" type="Label" parent="Control2/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control2/VBoxContainer"]
+layout_mode = 2
+text = "Quest description"

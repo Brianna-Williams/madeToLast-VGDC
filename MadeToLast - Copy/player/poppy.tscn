@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://r66tad4nq0vy"]
+
+[ext_resource type="Script" path="res://player/poppy.gd" id="1_em4ry"]
+[ext_resource type="Texture2D" uid="uid://c0whse0p0unnh" path="res://player/poppy_idle.png" id="2_gks3r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85n36"]
+atlas = ExtResource("2_gks3r")
+region = Rect2(0, 0, 27, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mvn0"]
+atlas = ExtResource("2_gks3r")
+region = Rect2(0, 28, 27, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l8na8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85n36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mvn0")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 1.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nmwh8"]
+radius = 1.5
+height = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onp5v"]
+radius = 9.0
+height = 20.0
+
+[node name="Poppy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_em4ry")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_l8na8")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8.5)
+rotation = -1.5708
+shape = SubResource("CapsuleShape2D_nmwh8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 259
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape2D_onp5v")
+debug_color = Color(0.952941, 0, 0.54902, 0.419608)
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_area_2d_area_entered"]

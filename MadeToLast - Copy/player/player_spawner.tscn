@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://gcpobdq27wyl"]
+
+[node name="PlayerSpawner" type="Node2D"]

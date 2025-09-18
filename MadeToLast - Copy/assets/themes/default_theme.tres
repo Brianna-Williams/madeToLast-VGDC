@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ccgvkj0df6wo0"]
+
+[ext_resource type="FontFile" uid="uid://ca0apyjhso7ws" path="res://fonts/Early GameBoy.ttf" id="1_v4gsd"]
+
+[resource]
+default_font = ExtResource("1_v4gsd")
+default_font_size = 16
